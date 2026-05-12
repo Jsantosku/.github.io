@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración de WLAN — Guía Educativa Cisco</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+     MOBILE HEADER
+════════════════════════════════════════════════ -->
+  <div id="mobile-header">
+    <div class="brand"><i class="fas fa-wifi"></i>&nbsp; WLAN Educativo</div>
+    <button id="menuToggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════════ -->
+  <nav id="sidebar">
+    <div class="brand"><i class="fas fa-wifi"></i>&nbsp; WLAN Educativo</div>
+
+    <div style="padding: 15px 16px 5px;">
+      <button class="ruleta-btn" onclick="togglePresentationMode()" style="width: 100%; padding: 10px; font-size: 0.9rem; justify-content: center; gap: 6px;">
+        <i class="fas fa-play"></i> Modo Presentación
+      </button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Módulo 1 — Router WLAN</div>
+      <button class="nav-link active" onclick="show('m1',this)"><span class="nav-icon"><i
+            class="fas fa-router"></i></span> El Router Inalámbrico</button>
+      <button class="nav-link" onclick="show('m2',this)"><span class="nav-icon"><i class="fas fa-lock"></i></span>
+        Conexión Inicial y Seguridad</button>
+      <button class="nav-link" onclick="show('m3',this)"><span class="nav-icon"><i class="fas fa-list-ol"></i></span>
+        Configuración Básica de Red</button>
+      <button class="nav-link" onclick="show('m4',this)"><span class="nav-icon"><i class="fas fa-wifi"></i></span>
+        Configuración WLAN</button>
+      <button class="nav-link" onclick="show('m5',this)"><span class="nav-icon"><i
+            class="fas fa-project-diagram"></i></span> Red de Malla</button>
+      <button class="nav-link" onclick="show('m6',this)"><span class="nav-icon"><i
+            class="fas fa-exchange-alt"></i></span> NAT para IPv4</button>
+      <button class="nav-link" onclick="show('m7',this)"><span class="nav-icon"><i
+            class="fas fa-tachometer-alt"></i></span> Calidad de Servicio (QoS)</button>
+      <button class="nav-link" onclick="show('m8',this)"><span class="nav-icon"><i class="fas fa-door-open"></i></span>
+        Reenvío y Activación de Puertos</button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Módulo 2 — WLC (13.2)</div>
+      <button class="nav-link" onclick="show('m9',this)"><span class="nav-icon"><i class="fas fa-sitemap"></i></span>
+        Topología WLC</button>
+      <button class="nav-link" onclick="show('m10',this)"><span class="nav-icon"><i
+            class="fas fa-sign-in-alt"></i></span> Iniciar Sesión en el WLC</button>
+      <button class="nav-link" onclick="show('m11',this)"><span class="nav-icon"><i class="fas fa-search"></i></span>
+        Ver Info del Punto de Acceso</button>
+      <button class="nav-link" onclick="show('m12',this)"><span class="nav-icon"><i class="fas fa-plug"></i></span>
+        Puertos e Interfaces del WLC</button>
+      <button class="nav-link" onclick="show('m13',this)"><span class="nav-icon"><i class="fas fa-tasks"></i></span>
+        Pasos Configurar WLAN en WLC</button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Módulo 3 — WPA2 Enterprise (13.3)</div>
+      <button class="nav-link" onclick="show('m14',this)"><span class="nav-icon"><i class="fas fa-server"></i></span>
+        SNMP y RADIUS</button>
+      <button class="nav-link" onclick="show('m15',this)"><span class="nav-icon"><i class="fas fa-cogs"></i></span>
+        Nueva Interfaz y VLAN 5</button>
+      <button class="nav-link" onclick="show('m16',this)"><span class="nav-icon"><i
+            class="fas fa-network-wired"></i></span> Alcance DHCP</button>
+      <button class="nav-link" onclick="show('m17',this)"><span class="nav-icon"><i
+            class="fas fa-shield-alt"></i></span> WLAN WPA2 Enterprise</button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Módulo 4 — Solución de Problemas (13.4)</div>
+      <button class="nav-link" onclick="show('m18',this)"><span class="nav-icon"><i class="fas fa-wrench"></i></span>
+        Enfoques de Diagnóstico</button>
+      <button class="nav-link" onclick="show('m19',this)"><span class="nav-icon"><i
+            class="fas fa-exclamation-triangle"></i></span> Cliente no Conecta</button>
+      <button class="nav-link" onclick="show('m20',this)"><span class="nav-icon"><i
+            class="fas fa-chart-line"></i></span> Red Lenta</button>
+      <button class="nav-link" onclick="show('m21',this)"><span class="nav-icon"><i class="fas fa-sync-alt"></i></span>
+        Actualizar Firmware</button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════════ -->
+  <div id="main">
+
+    <!-- ── M1: El Router Inalámbrico ── -->
+    <div id="m1" class="module-section active">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-router"></i></div>
+        <div>
+          <h1>El Router Inalámbrico</h1>
+          <p>Configuración de WLAN del Sitio Remoto — Guía paso a paso Cisco</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-info-circle"></i> ¿Qué es un Router Integrado?</h2>
+        <p>Los equipos que solemos ver en casas y oficinas pequeñas se conocen como <strong>routers integrados</strong>:
+          no son solo un enrutador, sino una combinación de múltiples componentes en un solo equipo, diseñados para
+          trabajadores remotos, oficinas pequeñas y redes caseras.</p>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-network-wired"></i></div>
+            <h4>Switch Integrado</h4>
+            <p>Permite la conexión cableada de computadoras y dispositivos locales.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-globe"></i></div>
+            <h4>Puerto WAN</h4>
+            <p>Conexión al módem DSL o de cable para acceder a Internet.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-wifi"></i></div>
+            <h4>Componentes Inalámbricos</h4>
+            <p>Antenas y radio para clientes Wi-Fi como el Cisco Meraki MX64W.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-cogs"></i></div>
+            <h4>Servicios Provistos</h4>
+            <p>DHCP, NAT, QoS y seguridad WLAN integrados en un solo dispositivo.</p>
+          </div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="Cisco Meraki MX64W.png" class="gallery-img" alt="Cisco Meraki MX64W">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M2: Conexión Inicial y Seguridad ── -->
+    <div id="m2" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-lock"></i></div>
+        <div>
+          <h1>Conexión Inicial y Seguridad</h1>
+          <p>Primer acceso al router y cambio de credenciales predeterminadas</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-exclamation-triangle text-warning"></i> Riesgo de Seguridad Crítico</h2>
+        <div class="alert-warning-custom">
+          <i class="fas fa-exclamation-triangle" style="color:#f9a825;font-size:1.3rem;margin-top:2px"></i>
+          <div>Las direcciones IP, usuarios y contraseñas predeterminadas son de <strong>dominio público</strong> y
+            pueden encontrarse fácilmente en Internet.</div>
+        </div>
+        <h3>Equipos listos para usar</h3>
+        <p>La mayoría de estos routers vienen pre-configurados con <strong>DHCP activo</strong>, lo que les permite dar
+          red a los dispositivos automáticamente desde el primer momento.</p>
+        <h3>Ejemplo de valores de fábrica</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-network-wired"></i></div>
+            <h4>Dirección IP</h4>
+            <p><strong>192.168.0.1</strong></p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-user"></i></div>
+            <h4>Usuario</h4>
+            <p><strong>admin</strong></p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-key"></i></div>
+            <h4>Contraseña</h4>
+            <p><strong>admin</strong></p>
+          </div>
+        </div>
+        <h3>Acceso a la configuración</h3>
+        <p>Se accede a través de la <strong>Interfaz Gráfica (GUI)</strong> ingresando la IP del router en un navegador
+          web. Nuestra prioridad número uno es <strong>cambiar estos valores inmediatamente</strong>.</p>
+
+        <div class="image-gallery mt-4">
+          <img src="GUIrouter.png" class="gallery-img" alt="GUIrouter">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M3: Configuración Básica de Red ── -->
+    <div id="m3" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-list-ol"></i></div>
+        <div>
+          <h1>Pasos para la Configuración Básica de Red</h1>
+          <p>Proceso ordenado para no perder el acceso al router durante la configuración</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-route"></i> Flujo de Configuración</h2>
+        <p>La configuración básica requiere seguir un orden estricto para no perder el acceso al router durante el
+          proceso.</p>
+        <div class="step-flow">
+          <div class="step-box">
+            <div class="step-num">Paso 1</div>
+            <h4>Iniciar sesión</h4>
+            <p>Accede a la GUI desde el navegador</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">Paso 2</div>
+            <h4>Cambiar contraseña</h4>
+            <p>Actualiza la contraseña de administrador</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">Paso 3</div>
+            <h4>Iniciar sesión con la nueva contraseña administrativa</h4>
+            <p>El router inalámbrico solicitará autorización nuevamente.</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">Paso 4</div>
+            <h4>Cambiar DHCP</h4>
+            <p>Configura IP del DHCP, ej. 10.10.10.1</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">Paso 5</div>
+            <h4>Renovar IP</h4>
+            <p>En la PC ejecuta ipconfig /renew</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">Paso 6</div>
+            <h4>Reautenticarse</h4>
+            <p>Inicia sesión con las nuevas credenciales</p>
+          </div>
+        </div>
+        <div class="alert-info-custom">
+          <i class="fas fa-info-circle" style="color:var(--cisco-blue);font-size:1.2rem"></i>
+          <div>Al cambiar la IP de fábrica del router, se perderá la conexión temporalmente. Es necesario ejecutar
+            <code>ipconfig /renew</code> para que la computadora obtenga una nueva dirección IP antes de volver a
+            ingresar a la interfaz.
+          </div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="sesión.png" class="gallery-img" alt="sesión">
+          <img src="contraseña.png" class="gallery-img" alt="contraseña">
+          <img src="autorización.png" class="gallery-img" alt="autorización">
+          <img src="direcciones IPv4.png" class="gallery-img" alt="direcciones IPv4">
+          <img src="Renovar la dirección IP.png" class="gallery-img" alt="Renovar la dirección IP">
+          <img src="Iniciar sesión en el router con la nueva dirección IP.png" class="gallery-img"
+            alt="Iniciar sesión en el router con la nueva dirección IP">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M4: Configuración WLAN ── -->
+    <div id="m4" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-wifi"></i></div>
+        <div>
+          <h1>Configuración Inalámbrica o WLAN</h1>
+          <p>Reemplazar valores de fábrica por configuración segura y optimizada</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-sliders-h"></i> Parámetros de Configuración</h2>
+        <p>Al configurar la red inalámbrica, se deben reemplazar todos los valores de fábrica por una configuración
+          segura y optimizada para el entorno.</p>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-broadcast-tower"></i></div>
+            <h4>Modo de Red</h4>
+            <p>El <strong>modo mixto</strong> soporta tarjetas modernas y antiguas (802.11a/n/ac) simultáneamente.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-tag"></i></div>
+            <h4>SSID</h4>
+            <p>Nombre de la red. Si se desactiva el <strong>broadcast</strong>, los usuarios deben escribirlo
+              manualmente.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-radio"></i></div>
+            <h4>Canal</h4>
+            <p>Canales sin superposición en 2.4 GHz: <strong>1, 6 y 11</strong>. Evita interferencias.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <h4>Seguridad WPA2</h4>
+            <p><strong>WPA2 Personal con cifrado AES</strong>. El estándar más sólido con contraseña compartida.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-key"></i></div>
+            <h4>Contraseña</h4>
+            <p><strong>Frase de contraseña</strong> robusta para proteger el acceso a la red inalámbrica.</p>
+          </div>
+        </div>
+        <div class="alert-info-custom">
+          <i class="fas fa-info-circle" style="color:var(--cisco-blue);font-size:1.2rem"></i>
+          <div><strong>WPA2 Enterprise</strong> requiere un servidor de autenticación dedicado, a diferencia de
+            <strong>WPA2 Personal</strong> que usa una contraseña única.
+          </div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="Ver los valores predeterminados de WLAN.png" class="gallery-img"
+            alt="Ver los valores predeterminados de WLAN">
+          <img src="Cambiar el modo de red.png" class="gallery-img" alt="Cambiar el modo de red">
+          <img src="Configurar el SSID.png" class="gallery-img" alt="Configurar el SSID">
+          <img src="Configurar el canal.png" class="gallery-img" alt="Configurar el canal">
+          <img src="Configurar el modo de seguridad.png" class="gallery-img" alt="Configurar el modo de seguridad">
+          <img src="Configurar la contraseña.png" class="gallery-img" alt="Configurar la contraseña">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M5: Red de Malla ── -->
+    <div id="m5" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-project-diagram"></i></div>
+        <div>
+          <h1>Red de Malla Inalámbrica</h1>
+          <p>Extender la cobertura más allá de los límites del router principal</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-ruler-combined"></i> Límites del Router</h2>
+        <div class="two-col">
+          <div class="num-stat">
+            <div class="num">45m</div>
+            <div class="lbl">En interiores</div>
+          </div>
+          <div class="num-stat">
+            <div class="num">90m</div>
+            <div class="lbl">En exteriores</div>
+          </div>
+        </div>
+        <h3>Solución: Red de Malla (WMN)</h3>
+        <p>Agregar <strong>Puntos de Acceso (AP)</strong> para extender la cobertura. Se configuran con el mismo SSID y
+          contraseña, pero con <strong>canales diferentes</strong> al router principal para evitar interferencias.</p>
+        <div class="alert-warning-custom">
+          <i class="fas fa-lightbulb" style="color:#f9a825;font-size:1.2rem"></i>
+          <div><strong>Ejemplo:</strong> Si el router usa el <strong>canal 6</strong>, los puntos de acceso deben usar
+            los canales <strong>1 y 11</strong>.</div>
+        </div>
+        <h3>Facilidad actual</h3>
+        <p>Hoy en día, extender una red es muy sencillo gracias a fabricantes que permiten configurar todo el sistema de
+          malla usando una simple <strong>aplicación de smartphone</strong>.</p>
+
+        <div class="image-gallery mt-4">
+          <img src="red de Malla Inalámbrica.png" class="gallery-img" alt="red de Malla Inalámbrica">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M6: NAT ── -->
+    <div id="m6" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-exchange-alt"></i></div>
+        <div>
+          <h1>NAT para IPv4</h1>
+          <p>Traducción de Direcciones de Red — cómo los dispositivos privados acceden a Internet</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-map-signs"></i> Cómo Funciona NAT</h2>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-home"></i></div>
+            <h4>Direcciones Privadas</h4>
+            <p>La red local usa <strong>IPs privadas</strong> (ej. 10.x.x.x). No son válidas ni enrutables en Internet.
+            </p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-globe"></i></div>
+            <h4>Dirección Pública</h4>
+            <p>El <strong>ISP</strong> asigna una única <strong>IP pública</strong> enrutable globalmente en Internet.
+            </p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-random"></i></div>
+            <h4>El Proceso NAT</h4>
+            <p>El router convierte las IPs privadas y las <strong>disfraza bajo la IP pública</strong> mediante
+              seguimiento de puertos.</p>
+          </div>
+        </div>
+        <div class="alert-info-custom">
+          <i class="fas fa-info-circle" style="color:var(--cisco-blue);font-size:1.2rem"></i>
+          <div>NAT diferencia a qué dispositivo pertenece cada respuesta entrante mediante el <strong>rastreo exacto de
+              los números de puerto de origen</strong> de cada sesión.</div>
+        </div>
+        <h3>Ejemplo de Direccionamiento</h3>
+        <div class="code-block">
+          <span class="cmd">Dispositivos locales:</span> <span class="val">10.10.10.x</span> (IPs privadas)
+          <span class="cmd">Router NAT:</span> Tabla PAT — rastreo de puertos
+          <span class="cmd">Internet:</span> <span class="val">203.0.113.1</span> (IP pública única del ISP)
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="boceto simplificado.png" class="gallery-img" alt="boceto simplificado">
+          <img src="DSL.png" class="gallery-img" alt="DSL">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M7: QoS ── -->
+    <div id="m7" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-tachometer-alt"></i></div>
+        <div>
+          <h1>Calidad de Servicio (QoS)</h1>
+          <p>Priorizar el tráfico sensible al tiempo en la red</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-sort-amount-up"></i> ¿Qué es QoS?</h2>
+        <p>Cuando hay muchas personas conectadas, <strong>QoS</strong> garantiza que el tráfico sensible tenga prioridad
+          de paso sobre el tráfico que puede esperar.</p>
+        <div class="two-col" style="margin-top:20px">
+          <div class="priority-card priority-high">
+            <h4 style="color:#e65100"><i class="fas fa-circle" style="color:#e65100"></i> Alta Prioridad</h4>
+            <p style="font-size:.85rem;font-weight:700;margin-bottom:8px">Tráfico sensible a retrasos:</p>
+            <ul style="font-size:.85rem;margin:0">
+              <li>Voz sobre IP (VoIP)</li>
+              <li>Transmisión de video en vivo</li>
+              <li>Videoconferencias</li>
+            </ul>
+          </div>
+          <div class="priority-card priority-low">
+            <h4 style="color:#6a1b9a"><i class="fas fa-circle" style="color:#6a1b9a"></i> Baja Prioridad</h4>
+            <p style="font-size:.85rem;font-weight:700;margin-bottom:8px">Tráfico no sensible a retrasos:</p>
+            <ul style="font-size:.85rem;margin:0">
+              <li>Descarga de correo electrónico</li>
+              <li>Navegación web general</li>
+              <li>Descargas de archivos</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alert-info-custom" style="margin-top:18px">
+          <i class="fas fa-info-circle" style="color:var(--cisco-blue);font-size:1.2rem"></i>
+          <div>Dependiendo de la marca del router, QoS se configura en los menús avanzados o de <strong>"Control de
+              Ancho de Banda"</strong>, permitiendo incluso priorizar puertos físicos específicos.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M8: Puertos (con QUIZ Módulo 1) ── -->
+    <div id="m8" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-door-open"></i></div>
+        <div>
+          <h1>Reenvío y Activación de Puertos</h1>
+          <p>Abrir puertas controladas para servicios específicos en la red</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-shield-alt"></i> Bloqueo por Defecto</h2>
+        <p>Para protegernos, los routers bloquean el tráfico TCP/UDP entrante por defecto. Sin embargo, a veces
+          necesitamos abrir "puertas" controladas para servicios específicos.</p>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-lock"></i></div>
+            <h4>Bloqueo por Defecto</h4>
+            <p>Los routers bloquean todos los puertos TCP/UDP entrantes para impedir acceso no autorizado desde Internet
+              hacia la red interna.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-map-pin"></i></div>
+            <h4>Reenvío de Puerto</h4>
+            <p><strong>Regla fija y permanente.</strong> Dirige tráfico entrante constante a un equipo
+              específico.<br><em>Ej: Puerto 80 → Servidor web 10.10.10.50</em></p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-bolt"></i></div>
+            <h4>Activación de Puertos</h4>
+            <p><strong>Regla temporal y dinámica.</strong> Una solicitud saliente activa la apertura de un puerto
+              entrante distinto. Al cerrar la app, el puerto se bloquea automáticamente.</p>
+          </div>
+        </div>
+        <div class="alert-success-custom">
+          <i class="fas fa-check-circle" style="color:#388e3c;font-size:1.2rem"></i>
+          <div>La <strong>Activación de Puertos</strong> es más segura que el Reenvío de Puerto porque los puertos solo
+            permanecen abiertos mientras hay actividad activa desde la red interna.</div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="activación de puertos.png" class="gallery-img" alt="activación de puertos">
+        </div>
+      </div>
+
+      <!-- QUIZ MÓDULO 1 -->
+      <div class="quiz-section">
+        <h3>🧠 Prueba tu conocimiento — Módulo 1</h3>
+        <div class="quiz-question">
+          ¿Cuál es la principal diferencia en términos de seguridad entre el <strong>Reenvío de Puerto</strong> y la
+          <strong>Activación de Puertos</strong>, y en qué situación usarías cada uno?
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">A) El Reenvío es temporal y la Activación es
+              permanente.</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">B) La Activación es más segura porque los
+              puertos solo abren con actividad interna.</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">C) El Reenvío usa UDP y la Activación usa
+              exclusivamente TCP.</button>
+          </div>
+        </div>
+        <button class="ruleta-btn" onclick="openCards()"><i class="fas fa-layer-group"></i> 🎴 Elegir Estudiante
+          (Cartas)</button>
+      </div>
+    </div>
+
+    <!-- ── M9: Topología WLC ── -->
+    <div id="m9" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-sitemap"></i></div>
+        <div>
+          <h1>13.2.2 — Topología WLC</h1>
+          <p>Puntos de Acceso Basados en Controlador y esquema de direccionamiento</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-network-wired"></i> Puntos de Acceso Basados en Controlador</h2>
+        <p>A diferencia de un AP autónomo, los puntos de acceso basados en controlador <strong>no necesitan
+            configuración inicial</strong>. Se denominan <strong>Puntos de Acceso Lightweight (LAPs)</strong> y usan el
+          protocolo <strong>LWAPP</strong> para comunicarse con el WLC.</p>
+        <div class="alert-success-custom">
+          <i class="fas fa-check-circle" style="color:#388e3c;font-size:1.2rem"></i>
+          <div>Conforme se agregan puntos de acceso a la red, cada uno es <strong>configurado y administrado
+              automáticamente por el WLC</strong>, simplificando enormemente la gestión de redes con múltiples APs.
+          </div>
+        </div>
+        <h3>Esquema de Direccionamiento</h3>
+        <p>La topología incluye dispositivos clave: WLC, switch, router y los LAPs. Cada dispositivo tiene asignada una
+          dirección IP dentro del esquema de red definido para la práctica.</p>
+        <div class="alert-info-custom">
+          <i class="fas fa-info-circle" style="color:var(--cisco-blue);font-size:1.2rem"></i>
+          <div>El AP utilizado en la topología es un <strong>Cisco Aironet 1815i</strong>, que permite el uso de línea
+            de comandos con un conjunto limitado de comandos IOS.</div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="Topología WLC.png" class="gallery-img" alt="Topología WLC">
+          <img src="Addressing Table.png" class="gallery-img" alt="Addressing Table">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M10: Iniciar Sesión WLC ── -->
+    <div id="m10" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-sign-in-alt"></i></div>
+        <div>
+          <h1>13.2.3 — Iniciar Sesión en el WLC</h1>
+          <p>Panel Network Summary y acceso a configuración avanzada</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-desktop"></i> Panel Network Summary</h2>
+        <p>Al iniciar sesión, se presenta el panel <strong>Network Summary</strong> que provee una visión rápida del
+          estado de la red inalámbrica, incluyendo:</p>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-wifi"></i></div>
+            <h4>Redes Configuradas</h4>
+            <p>Número de redes inalámbricas configuradas</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-broadcast-tower"></i></div>
+            <h4>APs Asociados</h4>
+            <p>Puntos de acceso asociados al controlador</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-users"></i></div>
+            <h4>Clientes Activos</h4>
+            <p>Clientes activos conectados</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
+            <h4>Rogue APs</h4>
+            <p>Cantidad de puntos de acceso dudosos</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-user-slash"></i></div>
+            <h4>Clientes No Autorizados</h4>
+            <p>Clientes no autorizados detectados</p>
+          </div>
+        </div>
+        <h3>Acceso a Configuración Avanzada</h3>
+        <p>En el Cisco WLC 3504, haga clic en <strong>Advanced</strong> en la esquina superior derecha para acceder a
+          toda la configuración del WLC, incluyendo interfaces, seguridad, QoS y políticas de red.</p>
+
+        <div class="image-gallery mt-4">
+          <img src="Iniciar sesión en el WLC.png" class="gallery-img" alt="Iniciar sesión en el WLC">
+          <img src="Network Summary.png" class="gallery-img" alt="Network Summary">
+          <img src="Configuración Avanzada.png" class="gallery-img" alt="Configuración Avanzada">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M11: Ver Info del AP ── -->
+    <div id="m11" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-search"></i></div>
+        <div>
+          <h1>13.2.4 — Ver la Información del Punto de Acceso</h1>
+          <p>Verificar el AP desde el panel del WLC y desde la CLI del AP</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-info-circle"></i> Información del AP en el WLC</h2>
+        <p>Haga clic en <strong>Access Points</strong> desde el menú de la izquierda para ver toda la información de
+          sistema y desempeño del punto de acceso.</p>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h4>Dirección IP del AP</h4>
+            <p>El AP usa la IP <strong>192.168.200.3</strong>. Visible desde el panel de Access Points del WLC.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-satellite-dish"></i></div>
+            <h4>Detección vía CDP</h4>
+            <p>El Cisco Discovery Protocol permite al WLC saber que el AP está conectado al puerto <strong>FastEthernet
+                0/1</strong> del switch.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-broadcast-tower"></i></div>
+            <h4>Cisco Aironet 1815i</h4>
+            <p>Permite usar la línea de comandos con un conjunto limitado de <strong>comandos IOS</strong>.</p>
+          </div>
+        </div>
+        <h3>Verificación desde la CLI del AP</h3>
+        <div class="code-block">
+          AP1# <span class="cmd">ping 192.168.200.1</span>
+          Sending 5, 100-byte ICMP Echos to 192.168.200.1, timeout is 2 seconds
+          !!!!! Success rate is 100 percent (5/5)
+
+          AP1# <span class="cmd">ping 192.168.200.254</span>
+          !!!!! Success rate is 100 percent (5/5)
+
+          AP1# <span class="cmd">show interface wired 0</span>
+          wired0 Link encap:Ethernet HWaddr <span class="val">2C:4F:52:60:37:E8</span>
+          inet addr:<span class="val">192.168.200.3</span> Bcast:192.168.200.255 Mask:255.255.255.255
+          UP BROADCAST RUNNING PROMISC MULTICAST MTU:1500
+          RX packets:2478 TX packets:1494
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="Ver la información del punto de acceso.png" class="gallery-img"
+            alt="Ver la información del punto de acceso">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M12: Puertos e Interfaces WLC ── -->
+    <div id="m12" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-plug"></i></div>
+        <div>
+          <h1>13.2.6 — Puertos e Interfaces del WLC</h1>
+          <p>Puertos físicos y VLANs virtuales del Cisco WLC 3504</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-ethernet"></i> Puertos Físicos</h2>
+        <p>El <strong>Cisco WLC 3504</strong> tiene únicamente <strong>cinco puertos físicos</strong>:</p>
+        <table class="port-table">
+          <thead>
+            <tr>
+              <th>Cantidad</th>
+              <th>Tipo de Puerto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2</td>
+              <td>Administración fuera de banda</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Consola</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Consola mini-USB</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>USB 3.0</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Puerto 5G</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Puertos Gigabit</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Interfaces Virtuales (VLANs)</h3>
+        <p>Las <strong>interfaces</strong> son virtuales, creadas a nivel de software. Cada interfaz que lleva tráfico
+          desde una WLAN se configura en el WLC como una <strong>VLAN diferente</strong>.</p>
+        <div class="alert-info-custom">
+          <i class="fas fa-info-circle" style="color:var(--cisco-blue);font-size:1.2rem"></i>
+          <div>El Cisco WLC 3504 soporta hasta <strong>150 puntos de acceso</strong> y <strong>4096 VLANs</strong>. Los
+            puertos físicos actúan como puertos troncales que llevan tráfico de múltiples VLANs hacia un switch. Cada AP
+            puede soportar varias WLANs.</div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="página de estado.png" class="gallery-img" alt="página de estado">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M13: Pasos WLAN en WLC (con QUIZ Módulo 2) ── -->
+    <div id="m13" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-tasks"></i></div>
+        <div>
+          <h1>Pasos para Configurar una WLAN en el WLC</h1>
+          <p>Proceso completo: creación, seguridad, verificación y monitoreo</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-list-ol"></i> Los 7 Pasos de Configuración</h2>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>01</strong></div>
+            <h4>Crear la WLAN</h4>
+            <p>Definir nombre e SSID. El ID identifica la WLAN dentro del WLC.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>02</strong></div>
+            <h4>Aplicar y Activar</h4>
+            <p>Habilitar con la casilla <strong>Enabled</strong> antes de que sea accesible para los usuarios.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>03</strong></div>
+            <h4>Seleccionar Interfaz</h4>
+            <p>Elegir la interfaz virtual (VLAN) que llevará el tráfico de la WLAN.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>04</strong></div>
+            <h4>Asegurar la WLAN</h4>
+            <p>Seguridad de Capa 2 con <strong>WPA2-PSK</strong> e ingresar el pre-shared key.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>05</strong></div>
+            <h4>Verificar</h4>
+            <p>Confirmar en el menú WLANs que la red está activa con seguridad WPA2 PSK.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>06</strong></div>
+            <h4>Monitorear Clientes</h4>
+            <p>Pestaña <strong>Monitor</strong> &gt; Clients para ver IPs asignadas y APs asociados.</p>
+          </div>
+        </div>
+        <h3>Paso 1 y 2: Crear y Activar la WLAN</h3>
+        <p>El administrador crea la WLAN con el nombre <strong>Wireless_LAN</strong> como nombre de red y SSID. La
+          casilla <strong>Enabled</strong> permite configurar funciones adicionales antes de activarla, incluyendo
+          seguridad, QoS y políticas avanzadas.</p>
+        <h3>Paso 3 y 4: Interfaz y Seguridad WPA2-PSK</h3>
+        <ol style="font-size:.9rem;line-height:1.8">
+          <li>Verificar que <strong>WPA+WPA2</strong> esté seleccionado</li>
+          <li>Hacer clic en <strong>PSK</strong> e ingresar el pre-shared key</li>
+          <li>Hacer clic en <strong>Apply</strong> para habilitar WPA2-PSK</li>
+        </ol>
+        <h3>Paso 7: Ver Detalles del Cliente</h3>
+        <p>Haga clic en <strong>Clients</strong> para ver información detallada. En el ejemplo, al cliente se le asigna
+          la IP <strong>192.168.5.2</strong> vía DHCP y está asociado al Cisco Aironet 1815i (IP 192.168.200.3).</p>
+        <div class="alert-success-custom">
+          <i class="fas fa-check-circle" style="color:#388e3c;font-size:1.2rem"></i>
+          <div>Con estos 7 pasos completados, la WLAN básica está completamente configurada, activa, asegurada con
+            WPA2-PSK y con clientes conectados y verificados desde el panel del WLC.</div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="Configurar una WLAN.png" class="gallery-img" alt="Configurar una WLAN">
+          <img src="Crear la WLAN.png" class="gallery-img" alt="Crear la WLAN">
+          <img src="Configurar el nombre y el SSID de la WLAN.png" class="gallery-img"
+            alt="Configurar el nombre y el SSID de la WLAN">
+          <img src="Aplicar y active la WLAN.png" class="gallery-img" alt="Aplicar y active la WLAN">
+          <img src="Seleccionar una interfaz.png" class="gallery-img" alt="Seleccionar una interfaz">
+          <img src="Asegurar la WLAN.png" class="gallery-img" alt="Asegurar la WLAN">
+          <img src="Apply.png" class="gallery-img" alt="Apply">
+          <img src="Apply2.png" class="gallery-img" alt="Apply2">
+          <img src="Verificar que la WLAN este funcionando.png" class="gallery-img"
+            alt="Verificar que la WLAN este funcionando">
+          <img src="Monitorear la WLAN.png" class="gallery-img" alt="Monitorear la WLAN">
+          <img src="Ver detalles del cliente inalámbrico.png" class="gallery-img"
+            alt="Ver detalles del cliente inalámbrico">
+        </div>
+      </div>
+
+      <!-- QUIZ MÓDULO 2 -->
+      <div class="quiz-section">
+        <h3>🧠 Prueba tu conocimiento — Módulo 2</h3>
+        <div class="quiz-question">
+          ¿Cuáles son los pasos necesarios para asegurar una WLAN con <strong>WPA2-PSK</strong> en el WLC, y qué sección
+          del panel permite monitorear cuántos clientes están conectados a la red?
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, true)">A) Pestaña Security para WPA2-PSK y Monitor
+              &gt; Clients para clientes.</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">B) Pestaña WLANs para seguridad y pestaña
+              Management para clientes.</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">C) Pestaña Controller para seguridad y Access
+              Points para clientes.</button>
+          </div>
+        </div>
+        <button class="ruleta-btn" onclick="openCards()"><i class="fas fa-layer-group"></i> 🎴 Elegir Estudiante
+          (Cartas)</button>
+      </div>
+    </div>
+
+    <!-- ── M14: SNMP y RADIUS ── -->
+    <div id="m14" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-server"></i></div>
+        <div>
+          <h1>13.3.2 — SNMP y RADIUS</h1>
+          <p>Monitoreo de red con SNMP y autenticación empresarial con RADIUS</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-eye"></i> SNMP — Monitoreo de Red</h2>
+        <p><strong>SNMP</strong> se utiliza para monitorear la red. El administrador desea que el WLC reenvíe mensajes
+          de registro (<strong>traps</strong>) al servidor SNMP.</p>
+        <div class="step-flow" style="flex-wrap:wrap">
+          <div class="step-box">
+            <div class="step-num">1</div>
+            <h4>MANAGEMENT</h4>
+            <p>Pestaña Management</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">2</div>
+            <h4>SNMP</h4>
+            <p>Expandir sub-menús</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">3</div>
+            <h4>Trap Receivers</h4>
+            <p>Receptores de trap</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">4</div>
+            <h4>New...</h4>
+            <p>Agregar IP del servidor SNMP</p>
+          </div>
+        </div>
+        <h2 style="margin-top:24px"><i class="fas fa-user-shield"></i> RADIUS — Autenticación AAA</h2>
+        <p>El servidor <strong>RADIUS</strong> maneja los servicios de <strong>autenticación, autorización y registro
+            (AAA)</strong>. Los usuarios ingresan su propio usuario y contraseña, verificados en el servidor RADIUS. El
+          acceso puede ser rastreado y auditado de manera individual.</p>
+        <div class="alert-info-custom">
+          <i class="fas fa-info-circle" style="color:var(--cisco-blue);font-size:1.2rem"></i>
+          <div>El servidor RADIUS es requerido cuando las redes WLAN están usando autenticación <strong>WPA2
+              Enterprise</strong>.</div>
+        </div>
+        <h3>Configurar Servidores RADIUS</h3>
+        <div class="step-flow" style="flex-wrap:wrap">
+          <div class="step-box">
+            <div class="step-num">1</div>
+            <h4>SECURITY</h4>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">2</div>
+            <h4>RADIUS</h4>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">3</div>
+            <h4>Authentication</h4>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box">
+            <div class="step-num">4</div>
+            <h4>New... → Apply</h4>
+          </div>
+        </div>
+        <div class="alert-warning-custom" style="margin-top:16px">
+          <i class="fas fa-key" style="color:#f9a825;font-size:1.2rem"></i>
+          <div>El <strong>secreto compartido</strong> es la contraseña entre el WLC y el servidor RADIUS. <strong>No es
+              la contraseña de los usuarios.</strong></div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="Configurar Información del Servidor SNMP.png" class="gallery-img"
+            alt="Configurar Información del Servidor SNMP">
+          <img src="RADIUS Authentication Servers.png" class="gallery-img" alt="RADIUS Authentication Servers">
+          <img src="Configurar el servidor RADIUS..png" class="gallery-img" alt="Configurar el servidor RADIUS.">
+          <img src="autorización.png" class="gallery-img" alt="autorización">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M15: Nueva Interfaz y VLAN 5 ── -->
+    <div id="m15" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-cogs"></i></div>
+        <div>
+          <h1>13.3.6/7 — Nueva Interfaz y VLAN 5</h1>
+          <p>Topología de direcciones y configuración de interfaz virtual</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-network-wired"></i> Topología de Direcciones en VLAN 5</h2>
+        <p>Cada WLAN configurada en el WLC necesita su propia <strong>interfaz virtual</strong>. La nueva WLAN usará la
+          interfaz <strong>VLAN 5</strong> y la red <strong>192.168.5.0/24</strong>. R1 ya tiene un sub-interfaz
+          configurada y activa para VLAN 5.</p>
+        <div class="code-block">
+          R1# <span class="cmd">show ip interface brief</span>
+          Interface IP-Address OK? Method Status Protocol
+          FastEthernet0/0 <span class="val">172.16.1.1</span> YES manual up up
+          FastEthernet0/1 unassigned YES unsetup up up
+          FastEthernet0/1.1 <span class="val">192.168.200.1</span> YES manual up up
+          FastEthernet0/1.5 <span class="val">192.168.5.1</span> YES manual up up
+        </div>
+        <h2><i class="fas fa-plus-circle"></i> 13.3.7 — Configurar una Nueva Interfaz</h2>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>01</strong></div>
+            <h4>Crear nueva interfaz</h4>
+            <p>CONTROLLER &gt; Interfaces &gt; New...</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>02</strong></div>
+            <h4>Nombre y VLAN ID</h4>
+            <p>Nombre: <strong>vlan5</strong>, ID: <strong>5</strong></p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>03</strong></div>
+            <h4>Puerto y dirección</h4>
+            <p>G1 = Puerto 1. IP: <strong>192.168.5.254/24</strong>, GW: <strong>192.168.5.1</strong></p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>04</strong></div>
+            <h4>Servidor DHCP</h4>
+            <p>DHCP Primario: <strong>192.168.5.1</strong></p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>05</strong></div>
+            <h4>Aplicar y Confirmar</h4>
+            <p>Clic en Apply y OK al mensaje de advertencia.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>06</strong></div>
+            <h4>Verificar interfaces</h4>
+            <p>La nueva interfaz vlan5 aparece en la lista.</p>
+          </div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="Crear una nueva interfaz.png" class="gallery-img" alt="Crear una nueva interfaz">
+          <img src="Configure el nombre y el ID de la VLAN.png" class="gallery-img"
+            alt="Configure el nombre y el ID de la VLAN">
+          <img src="onfigurar la direccion del puerto y la interfaz.png" class="gallery-img"
+            alt="onfigurar la direccion del puerto y la interfaz">
+          <img src="Configurar la direccion del servidor DHCP.png" class="gallery-img"
+            alt="Configurar la direccion del servidor DHCP">
+          <img src="Aplicar y Confirmar.png" class="gallery-img" alt="Aplicar y Confirmar">
+          <img src="Verificar interfaces.png" class="gallery-img" alt="Verificar interfaces">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M16: Alcance DHCP ── -->
+    <div id="m16" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-network-wired"></i></div>
+        <div>
+          <h1>13.3.9 — Configurar el Alcance DHCP</h1>
+          <p>Crear y activar un ámbito DHCP para la red inalámbrica</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-server"></i> ¿Qué es un Alcance DHCP?</h2>
+        <p>Un alcance DHCP es muy similar a un pool de DHCP en un router. Puede incluir grupos de direcciones,
+          información del servidor DNS, tiempos de asignación y más.</p>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>01</strong></div>
+            <h4>Crear alcance DHCP</h4>
+            <p>Internal DHCP Server &gt; DHCP Scope &gt; New...</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>02</strong></div>
+            <h4>Nombrar el alcance</h4>
+            <p>Nombre: <strong>Wireless_Management</strong></p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>03</strong></div>
+            <h4>Verificar</h4>
+            <p>Confirmar el alcance en DHCP Scopes.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>04</strong></div>
+            <h4>Configurar y activar</h4>
+            <p>Red 192.168.200.0/24, rango <strong>.240 a .249</strong>, gateway <strong>192.168.200.1</strong>. Estado:
+              <strong>Enabled</strong>.
+            </p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>05</strong></div>
+            <h4>Verificar final</h4>
+            <p>El alcance queda listo para asignarse a una nueva WLAN.</p>
+          </div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="Cree un nuevo alcance DHCP..png" class="gallery-img" alt="Cree un nuevo alcance DHCP.">
+          <img src="Nombrar un alcance DHCP..png" class="gallery-img" alt="Nombrar un alcance DHCP.">
+          <img src="Configurar y activar un nuevo alcance DHCP.png" class="gallery-img"
+            alt="Configurar y activar un nuevo alcance DHCP">
+          <img src="Verificar el nuevo alcance DHCP.png" class="gallery-img" alt="Verificar el nuevo alcance DHCP">
+          <img src="Verificar el nuevo alcance DHCP2.png" class="gallery-img" alt="Verificar el nuevo alcance DHCP2">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M17: WPA2 Enterprise (con QUIZ Módulo 3) ── -->
+    <div id="m17" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-shield-alt"></i></div>
+        <div>
+          <h1>13.3.11 — WLAN WPA2 Enterprise</h1>
+          <p>Configurar autenticación empresarial con AES, 802.1X y servidor RADIUS</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-lock"></i> Configuración WPA2 Enterprise</h2>
+        <p>Por defecto, todas las WLANs nuevas en el WLC usan <strong>WPA2 con AES</strong>. <strong>802.1X</strong> es
+          el protocolo de manejo de llaves predeterminado para comunicarse con el servidor RADIUS.</p>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>01</strong></div>
+            <h4>Crear nueva WLAN</h4>
+            <p>Pestaña WLANs &gt; Ir &gt; Nueva WLAN</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>02</strong></div>
+            <h4>Nombre y SSID</h4>
+            <p>Nombre del perfil y SSID. ID de VLAN: <strong>5</strong></p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>03</strong></div>
+            <h4>Habilitar para VLAN 5</h4>
+            <p>Estado: Enabled, Interface: <strong>vlan5</strong>, Apply, OK</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>04</strong></div>
+            <h4>Verificar AES y 802.1X</h4>
+            <p>Pestaña Security: verificar encriptación <strong>AES</strong> y autenticación <strong>802.1X</strong></p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>05</strong></div>
+            <h4>Configurar RADIUS</h4>
+            <p>Pestaña AAA Servers: seleccionar servidor <strong>172.16.1.254</strong>, Apply</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon" style="color:#003865;font-size:1.5rem"><strong>06</strong></div>
+            <h4>Verificar WLAN</h4>
+            <p><strong>Wireless_LAN</strong> (PSK) y <strong>CompanyName</strong> (802.1X) ambas activas.</p>
+          </div>
+        </div>
+        <div class="alert-success-custom" style="margin-top:16px">
+          <i class="fas fa-check-circle" style="color:#388e3c;font-size:1.2rem"></i>
+          <div><strong>Wireless_LAN</strong> usa WPA2 con autenticación PSK. <strong>CompanyName</strong> usa seguridad
+            WPA2 con autenticación 802.1X (Enterprise).</div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="Crear una nueva WLAN.png" class="gallery-img" alt="Crear una nueva WLAN">
+          <img src="Habilitar la WLAN para VLAN 5.png" class="gallery-img" alt="Habilitar la WLAN para VLAN 5">
+          <img src="Verifique los valores predeterminados de AES y 802.1X..png" class="gallery-img"
+            alt="Verifique los valores predeterminados de AES y 802.1X.">
+          <img src="Verifique que la nueva WLAN este disponible.png" class="gallery-img"
+            alt="Verifique que la nueva WLAN este disponible">
+        </div>
+      </div>
+
+      <!-- QUIZ MÓDULO 3 -->
+      <div class="quiz-section">
+        <h3>🧠 Prueba tu conocimiento — Módulo 3</h3>
+        <div class="quiz-question">
+          ¿Qué protocolo de encriptación y qué protocolo de administración de llaves usa por defecto una WLAN nueva
+          creada en el WLC para <strong>WPA2 Enterprise</strong>, y dónde se vincula el servidor RADIUS en la
+          configuración?
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">A) Encriptación TKIP, llaves WEP, y RADIUS en
+              Management.</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">B) Encriptación AES, llaves 802.1X, y RADIUS
+              en Security &gt; AAA Servers.</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">C) Encriptación DES, llaves PSK, y RADIUS en
+              la pestaña Controller.</button>
+          </div>
+        </div>
+        <button class="ruleta-btn" onclick="openCards()"><i class="fas fa-layer-group"></i> 🎴 Elegir Estudiante
+          (Cartas)</button>
+      </div>
+    </div>
+
+    <!-- ── M18: Enfoques Diagnóstico ── -->
+    <div id="m18" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-wrench"></i></div>
+        <div>
+          <h1>13.4.1 — Enfoques para la Solución de Problemas</h1>
+          <p>Metodología sistemática basada en el método científico</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-microscope"></i> Metodología de Solución de Problemas</h2>
+        <p>Los problemas de red pueden resultar de una combinación de problemas de <strong>hardware, software y
+            conectividad</strong>. La metodología se basa en el <strong>método científico</strong>:</p>
+        <div class="step-flow" style="flex-wrap:wrap">
+          <div class="step-box" style="text-align:center">
+            <div style="font-size:1.8rem;color:var(--cisco-blue)"><i class="fas fa-search"></i></div>
+            <h4>Identificar</h4>
+            <p>Recopilar información del problema</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box" style="text-align:center">
+            <div style="font-size:1.8rem;color:var(--cisco-blue)"><i class="fas fa-lightbulb"></i></div>
+            <h4>Teoría</h4>
+            <p>Formular hipótesis de causa</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box" style="text-align:center">
+            <div style="font-size:1.8rem;color:var(--cisco-blue)"><i class="fas fa-flask"></i></div>
+            <h4>Probar</h4>
+            <p>Probar la teoría formulada</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box" style="text-align:center">
+            <div style="font-size:1.8rem;color:var(--cisco-blue)"><i class="fas fa-clipboard-list"></i></div>
+            <h4>Plan</h4>
+            <p>Crear plan de acción</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-box" style="text-align:center">
+            <div style="font-size:1.8rem;color:var(--cisco-blue)"><i class="fas fa-tools"></i></div>
+            <h4>Implementar</h4>
+            <p>Aplicar la solución</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M19: Cliente no Conecta ── -->
+    <div id="m19" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div>
+          <h1>13.4.2 — Cliente Inalámbrico no Conecta</h1>
+          <p>Proceso de eliminación para diagnosticar fallas de conexión</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-ban"></i> Si no existe conectividad:</h2>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-network-wired"></i></div>
+            <h4>Verificar configuración de red</h4>
+            <p>Usar <code>ipconfig</code>. Verificar que la PC recibió IP por DHCP o tiene IP estática.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-ethernet"></i></div>
+            <h4>Confirmar conexión cableada</h4>
+            <p>Conectar a la LAN cableada y hacer <code>ping</code> a una IP conocida.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-microchip"></i></div>
+            <h4>Recargar controladores</h4>
+            <p>Cargar de nuevo los controladores o probar con una NIC inalámbrica diferente.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <h4>Revisar seguridad y encripción</h4>
+            <p>Si la configuración de seguridad no coincide, el cliente no podrá ganar acceso a la WLAN.</p>
+          </div>
+        </div>
+        <h2 style="margin-top:24px"><i class="fas fa-chart-line"></i> Desempeño Pobre en Conexión</h2>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-ruler-horizontal"></i></div>
+            <h4>Distancia al AP</h4>
+            <p>¿Está la PC fuera del área planeada de cobertura (BSA)?</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-broadcast-tower"></i></div>
+            <h4>Configuración del Canal</h4>
+            <p>El software del cliente debería detectar el canal siempre que el SSID sea el correcto.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-wave-square"></i></div>
+            <h4>Interferencia en 2.4 GHz</h4>
+            <p>Teléfonos inalámbricos, monitores de bebés, hornos microondas y sistemas de seguridad pueden interferir.
+            </p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-plug"></i></div>
+            <h4>Verificación Física</h4>
+            <p>Confirmar que todos los dispositivos estén presentes, encendidos e inspecionar los cables.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-stethoscope"></i></div>
+            <h4>Diagnóstico del AP</h4>
+            <p>Hacer ping al AP. Si falla, puede que algo esté mal en el AP o su configuración.</p>
+          </div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="cliente inalámbrico no se esta conectando.png" class="gallery-img"
+            alt="cliente inalámbrico no se esta conectando">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M20: Red Lenta ── -->
+    <div id="m20" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-tachometer-alt"></i></div>
+        <div>
+          <h1>13.4.3 — Resolución: Red Lenta</h1>
+          <p>Estrategias para optimizar el ancho de banda en redes 802.11 de doble banda</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-rocket"></i> Estrategias de Optimización</h2>
+        <h3>Actualizar Clientes Inalámbricos</h3>
+        <p>Los dispositivos antiguos <strong>802.11b, 802.11g</strong>, e incluso <strong>802.11n</strong> pueden hacer
+          que toda la red WLAN funcione más lento. Aunque <strong>802.11ax</strong> fue lanzado en el 2019,
+          <strong>802.11ac</strong> es posiblemente el estándar más alto que las empresas pueden utilizar.
+        </p>
+        <h3>Dividir el Tráfico entre Bandas</h3>
+        <div class="two-col">
+          <div class="priority-card priority-high">
+            <h4 style="color:#e65100"><i class="fas fa-signal"></i> Banda 2.4 GHz</h4>
+            <p style="font-size:.85rem">Para tráfico básico no sensible al tiempo. Compartida con otras WLANs cercanas.
+            </p>
+            <p style="font-size:.82rem"><strong>Uso recomendado:</strong> navegación web, email, descargas.</p>
+          </div>
+          <div class="priority-card priority-low">
+            <h4 style="color:#6a1b9a"><i class="fas fa-broadcast-tower"></i> Banda 5 GHz</h4>
+            <p style="font-size:.85rem">Mucho menos concurrida. Más canales, posiblemente libre de interferencia.</p>
+            <p style="font-size:.82rem"><strong>Uso recomendado:</strong> streaming, videoconferencias.</p>
+          </div>
+        </div>
+        <h3>Nombres de Red Separados</h3>
+        <p>La manera más sencilla de segmentar el tráfico es <strong>renombrar una de las redes inalámbricas</strong>
+          con un nombre descriptivo.</p>
+        <h3>Mejorar el Rango</h3>
+        <p>Asegúrese de que la ubicación del router o AP esté <strong>libre de obstrucciones</strong> (muebles,
+          electrodomésticos). Si persiste el problema, considere un <strong>Extensor de Rango Wi-Fi</strong> o
+          tecnología <strong>Powerline</strong>.</p>
+
+        <div class="image-gallery mt-4">
+          <img src="dividir el trafico.png" class="gallery-img" alt="dividir el trafico">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── M21: Firmware (con QUIZ Módulo 4) ── -->
+    <div id="m21" class="module-section">
+      <div class="page-hero">
+        <div class="hero-icon"><i class="fas fa-sync-alt"></i></div>
+        <div>
+          <h1>13.4.4 — Actualizar el Firmware</h1>
+          <p>Mantener el software de APs y WLCs actualizado para mayor seguridad y estabilidad</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <h2><i class="fas fa-download"></i> Importancia de las Actualizaciones</h2>
+        <p>La mayoría de los routers y APs ofrecen <strong>firmware actualizable</strong>. Las versiones de firmware
+          contienen correcciones de problemas comunes informados por los clientes, así como <strong>vulnerabilidades de
+            seguridad</strong>. Revise periódicamente el sitio web del fabricante.</p>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-cloud-download-alt"></i></div>
+            <h4>AP Cisco Meraki</h4>
+            <p>El administrador verifica que el firmware esté actualizado directamente desde el panel del AP Cisco
+              Meraki.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon"><i class="fas fa-layer-group"></i></div>
+            <h4>Actualización desde WLC</h4>
+            <p>Desde el WLC se puede actualizar el firmware de <strong>todos los APs controlados</strong>
+              simultáneamente.</p>
+          </div>
+        </div>
+        <h3>Ruta en Cisco WLC 3504</h3>
+        <div class="code-block">
+          <span class="cmd">WIRELESS</span> tab → <span class="val">Access Point</span> → sub-menú <span
+            class="val">Global Configuration</span>
+          → Sección de <span class="val">Pre-descarga</span> (al fondo de la página)
+        </div>
+        <div class="alert-warning-custom">
+          <i class="fas fa-exclamation-triangle" style="color:#f9a825;font-size:1.2rem"></i>
+          <div><strong>Importante:</strong> Los usuarios se desconectarán de la WLAN hasta que la actualización
+            finalice. El router posiblemente deba <strong>reiniciar varias veces</strong> antes de que se restauren las
+            operaciones normales.</div>
+        </div>
+
+        <div class="image-gallery mt-4">
+          <img src="Actualizar el Firmware.png" class="gallery-img" alt="Actualizar el Firmware">
+          <img src="administrador de la red esta descargando la imagen.png" class="gallery-img"
+            alt="administrador de la red esta descargando la imagen">
+          <img src="configurar el WLC.png" class="gallery-img" alt="configurar el WLC">
+        </div>
+      </div>
+
+      <!-- QUIZ MÓDULO 4 -->
+      <div class="quiz-section">
+        <h3>🧠 Prueba tu conocimiento — Módulo 4</h3>
+        <div class="quiz-question">
+          ¿Qué ventaja tiene actualizar el firmware de los APs directamente desde el <strong>WLC</strong>, y qué impacto
+          temporal tiene esta operación en los usuarios de la red?
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">A) No hay ventajas, pero los usuarios no
+              notarán la actualización en absoluto.</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">B) Actualiza todos los APs simultáneamente;
+              los usuarios se desconectarán temporalmente.</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">C) Solo actualiza el AP más cercano; la red
+              se vuelve más rápida de inmediato.</button>
+          </div>
+        </div>
+        <button class="ruleta-btn" onclick="openCards()"><i class="fas fa-layer-group"></i> 🎴 Elegir Estudiante
+          (Cartas)</button>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- ═══════════════════════════════════════════════
+     CARDS OVERLAY
+════════════════════════════════════════════════ -->
+  <div class="cards-overlay" id="cardsOverlay">
+    <div class="cards-container">
+      <button class="cards-close" onclick="closeCards()">&#10005;</button>
+      <h4>🎴 Estudiante al Azar</h4>
+
+      <div class="card-stage">
+        <div class="card" id="studentCard">
+          <div class="card-inner">
+            <div class="card-front">
+              <i class="fas fa-wifi card-logo"></i>
+              <div class="card-title">WLAN Educativo</div>
+            </div>
+            <div class="card-back">
+              <div class="winner-label">¡Seleccionado!</div>
+              <div class="winner-name" id="winnerName">???</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="spin-btn" id="shuffleBtn" onclick="shuffleCards()">¡Barajar Cartas!</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       IMAGE LIGHTBOX OVERLAY
+  ════════════════════════════════════════════════ -->
+  <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img class="lightbox-img" id="lightboxImg" src="">
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       PRESENTATION CONTROLS
+  ════════════════════════════════════════════════ -->
+  <div id="presentationControls" class="presentation-controls">
+    <button class="nav-arrow prev-arrow" onclick="prevModule()"><i class="fas fa-chevron-left"></i></button>
+    <button class="exit-presentation" onclick="togglePresentationMode()"><i class="fas fa-times"></i> Salir de Presentación</button>
+    <button class="nav-arrow next-arrow" onclick="nextModule()"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
